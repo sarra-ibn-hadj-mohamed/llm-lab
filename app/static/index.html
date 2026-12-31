@@ -5,67 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BatteryMind AI | Recyclage et seconde vie</title>
 <style>
-  :root { color-scheme: light dark; --bord: #8884; --accent: #2563eb; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
-  header { padding: 12px 16px; border-bottom: 1px solid var(--bord); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  header h1 { font-size: 18px; margin: 0; flex: 1; }
-  #etat { font-size: 13px; opacity: .8; }
-  #code { width: 150px; }
-  main { flex: 1; overflow-y: auto; padding: 16px; max-width: 800px; width: 100%; margin: 0 auto; }
-  .msg { padding: 10px 14px; border-radius: 12px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .user { background: var(--accent); color: #fff; margin-left: 15%; }
-  .assistant { border: 1px solid var(--bord); margin-right: 15%; }
-  .mesure { font-size: 12px; opacity: .7; margin: -4px 0 8px 4px; }
-  .sources { font-size: 12px; opacity: .85; margin: -4px 0 8px 4px; }
-  .sources span { border-bottom: 1px dotted currentColor; cursor: help; margin-right: 10px; }
-  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--bord); max-width: 800px; width: 100%; margin: 0 auto; }
-  textarea, input { font: inherit; padding: 8px 10px; border: 1px solid var(--bord); border-radius: 8px; background: transparent; color: inherit; }
-  textarea { flex: 1; resize: none; height: 46px; }
-  button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
+:root{color-scheme:light;--accent:#087d5e;--ink:#15392e;--muted:#61776e;--line:#dce8df;--bg:#f3f7f4;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #68cba4;outline-offset:3px}
+.shell{min-height:100vh;height:100dvh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+aside{background:#102f29;color:#eaf8ef;padding:28px 20px;display:flex;flex-direction:column;gap:26px;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;background:#b9ef8b;color:#143f2b;display:grid;place-items:center;border-radius:13px;font-size:24px;font-weight:900;flex:none}.brand strong{font-size:19px;letter-spacing:-.65px}.brand small{display:block;color:#a8c7ba;font-size:11px;letter-spacing:.06em}
+.reset{padding:12px 14px;border:1px solid #53776b;background:#20483c;color:#fff;border-radius:10px;text-align:left;font-weight:650}.reset:hover{background:#2c5d4b}
+.side-label{color:#98bcad;text-transform:uppercase;font-size:11px;letter-spacing:.12em;margin:0 0 8px;font-weight:700}
+.nav{display:grid;gap:5px}.nav button{border:0;color:#e3f0e6;background:transparent;text-align:left;padding:10px 9px;border-radius:8px}.nav button:hover{background:#274c40}.nav b{display:inline-block;width:27px;font-size:17px}
+.side-bottom{margin-top:auto;padding-top:18px;border-top:1px solid #416055;color:#a7c6b5;font-size:12px}.side-bottom strong{display:block;color:#e3f4e7;margin-bottom:4px}
+.workspace{display:flex;min-width:0;min-height:0;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 28px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}header h1{font-size:18px;margin:0;letter-spacing:-.4px}header small{display:block;color:var(--muted);font-size:12px;font-weight:400}.access{display:flex;gap:9px;align-items:center}.access label{font-size:12px;color:var(--muted)}
+#code{width:145px;background:#f6f9f7;border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--ink)}.status-line{display:flex;align-items:center;gap:7px;margin-top:4px;color:var(--muted);font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:#d29c39;flex:none}.dot.ready{background:#12a16b}.dot.off{background:#d17165}
+main{flex:1;overflow:auto;padding:26px 28px 18px;scroll-behavior:smooth;width:100%;max-width:1040px;margin:auto;min-height:0}
+.welcome{margin-bottom:18px}.hero{display:grid;grid-template-columns:1.15fr .85fr;min-height:240px;border-radius:19px;overflow:hidden;background:#123a2e;color:#f1faee;box-shadow:0 8px 25px #1c433014}.hero-copy{padding:30px;align-self:center}.eyebrow{color:#b9ef8b;font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:750}.hero h2{font-size:clamp(27px,3.2vw,42px);line-height:1.08;letter-spacing:-1.4px;margin:12px 0}.hero p{color:#cfdfd5;max-width:400px;margin:0;font-size:14px}.hero-photo{position:relative;min-height:210px;background:linear-gradient(135deg,#214c3e,#47775d);overflow:hidden}.hero-photo img,.topic-photo img{width:100%;height:100%;object-fit:cover;display:block}.hero-photo img{position:absolute;inset:0}.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#123a2e80,transparent 55%);pointer-events:none}.photo-credit{position:absolute;z-index:1;bottom:8px;right:9px;color:white;background:#14332dcc;padding:2px 6px;border-radius:4px;font-size:10px;text-decoration:none}
+.section-title{margin:24px 0 12px;font-size:16px;letter-spacing:-.2px}.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.topic{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}.topic:hover{transform:translateY(-2px);box-shadow:0 8px 20px #174c2512}.topic-photo{height:98px;position:relative;background:linear-gradient(135deg,#b9d8c5,#38745a);overflow:hidden}.topic-body{background:#fff;border:0;color:var(--ink);text-align:left;padding:13px;flex:1;display:block;width:100%}.topic-body:hover{background:#eff8f0}.topic-body strong{font-size:14px;display:block}.topic-body span{display:block;font-size:12px;color:var(--muted);margin-top:3px}.topic-body .arrow{color:var(--accent);font-weight:800;float:right}.topic-photo .photo-credit{font-size:9px}
+.msg{padding:15px 17px;border-radius:17px;margin:14px 0 5px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 9px #15392e07;max-width:86%}.user{background:var(--accent);color:white;margin-left:auto;border-bottom-right-radius:4px}.assistant{background:#fff;border:1px solid var(--line);margin-right:auto;border-bottom-left-radius:4px}.msg:before{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:750;margin-bottom:6px;opacity:.8}.assistant:before{content:"BatteryMind AI";color:var(--accent)}.user:before{content:"Vous"}.assistant.pending{color:var(--muted);animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.mesure,.sources{font-size:11px;color:var(--muted);margin:5px 4px 12px}.sources span{display:inline-block;background:#e3efe6;border:1px solid #cfe2d3;padding:3px 8px;border-radius:8px;cursor:help;margin:3px 5px 3px 0;color:#225d46}
+.composer{padding:12px 28px 15px;background:var(--bg);border-top:1px solid var(--line)}form{display:flex;gap:10px;align-items:flex-end;background:#fff;border:1px solid #cbded0;border-radius:15px;padding:9px;max-width:984px;margin:auto;box-shadow:0 4px 16px #15392e08}textarea{border:0;resize:none;min-width:0;flex:1;color:var(--ink);padding:9px;min-height:45px;max-height:110px;background:transparent;outline:none}#envoyer{background:var(--accent);color:white;border:0;border-radius:10px;padding:10px 19px;font-weight:650;min-height:44px}#envoyer:hover:not(:disabled){background:#06654c}.hint{color:var(--muted);font-size:11px;text-align:center;margin:7px 0 0}
+@media(max-width:950px){.shell{grid-template-columns:215px minmax(0,1fr)}aside{padding:23px 15px}main{padding:20px}.hero-copy{padding:23px}.topics{gap:9px}header,.composer{padding-left:20px;padding-right:20px}}
+@media(max-width:680px){.shell{display:flex;flex-direction:column;height:100dvh;min-height:0}aside{padding:10px 15px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;overflow:visible}.brand strong{font-size:16px}.logo{height:33px;width:33px;font-size:19px}.brand small,.side-topics,.side-bottom{display:none}.reset{padding:7px 9px;font-size:12px;white-space:nowrap}.workspace{flex:1}header{padding:11px 14px;gap:8px}header h1{font-size:15px}.access label{display:none}#code{width:145px}main{padding:13px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:20px}.hero-photo{min-height:112px}.hero h2{font-size:30px}.topics{grid-template-columns:1fr;gap:8px}.topic{flex-direction:row;min-height:75px}.topic-photo{width:100px;height:auto;min-height:75px;flex:none}.topic-photo img{position:absolute;inset:0}.topic-body{padding:10px}.section-title{margin-top:15px}.composer{padding:8px 12px}.msg{max-width:94%}#envoyer{padding:10px 13px}.hint{font-size:10px}}
 </style>
 </head>
 <body>
-<header>
-  <h1> BatteryMind AI — Recyclage et seconde vie des batteries électriques</h1>
-  <span id="etat">connexion…</span>
-  <input id="code" type="password" placeholder="Code d'accès" autocomplete="off">
-</header>
-<main id="fil"></main>
-<form id="saisie">
-  <textarea id="question" placeholder="Posez une question…" required></textarea>
-  <button id="envoyer">Envoyer</button>
-</form>
-<script>
+<div class="shell">
+  <aside aria-label="Navigation">
+    <div class="brand"><div class="logo" aria-hidden="true">⚡</div><div><strong>BatteryMind AI</strong><small>ÉNERGIE CIRCULAIRE</small></div></div>
+    <button class="reset" id="nouveau" type="button">＋ Nouvelle conversation</button>
+    <div class="side-topics"><p class="side-label">Explorer les sujets</p><nav class="nav">
+      <button type="button" data-question="Comment fonctionne une batterie lithium-ion ?"><b>⚡</b> Batteries</button>
+      <button type="button" data-question="Que signifie le SoH d'une batterie ?"><b>◉</b> Diagnostic</button>
+      <button type="button" data-question="Qu'est-ce que la seconde vie d'une batterie ?"><b>↻</b> Seconde vie</button>
+      <button type="button" data-question="Quels sont les procédés de recyclage des batteries ?"><b>♻</b> Recyclage</button>
+      <button type="button" data-question="Quels sont les bénéfices environnementaux du recyclage ?"><b>♧</b> Environnement</button>
+      <button type="button" data-question="Quels sont les risques liés aux batteries endommagées ?"><b>◇</b> Sécurité</button>
+    </nav></div>
+    <div class="side-bottom"><strong>BatteryMind AI</strong>Projet académique · Data Science &amp; IA</div>
+  </aside>
+  <div class="workspace">
+    <header>
+      <div><h1>Assistant spécialisé</h1><small>Recyclage et seconde vie des batteries électriques</small><div class="status-line"><span class="dot" id="dot"></span><span id="etat" role="status">Connexion…</span></div></div>
+      <div class="access"><label for="code">Code d'accès</label><input id="code" type="password" placeholder="Code d'accès" autocomplete="off"></div>
+    </header>
+    <main id="fil" aria-label="Conversation">
+      <section id="welcome" class="welcome">
+        <div class="hero"><div class="hero-copy"><div class="eyebrow">Votre assistant pour l'énergie durable</div><h2>Une seconde vie<br>pour chaque batterie.</h2><p>Comprenez, diagnostiquez et découvrez comment valoriser les batteries électriques avec BatteryMind AI.</p></div>
+          <div class="hero-photo"><img referrerpolicy="no-referrer" src="https://www.energieforschung.de/lw_resource/datapool/systemfiles/agent/lw_articlesystem/4230/live/image_cropped/CIRCULUS_offen_Stecker_Fraunhofer_LBF_K_Raapke.jpg" alt="Module de batteries du projet CIRCULUS" onerror="this.hidden=true;this.style.display='none'"><a class="photo-credit" href="https://www.energieforschung.de/de/aktuelles/news/2025/circulus-leitfaden-akku-recycling-zweites-leben-autobatterien" target="_blank" rel="noopener noreferrer">Fraunhofer LBF / K. Raapke</a></div>
+        </div>
+        <h2 class="section-title">Par où souhaitez-vous commencer ?</h2>
+        <div class="topics">
+          <article class="topic"><div class="topic-photo"><img referrerpolicy="no-referrer" src="https://editorial.pxcrush.net/carsales/general/editorial/infinitev-06.jpg?height=682&amp;width=1024" alt="Pack de batteries en atelier" onerror="this.hidden=true;this.style.display='none'"><a class="photo-credit" href="https://www.carsales.com.au/editorial/details/aussie-company-gives-new-life-to-old-hybrid-and-ev-batteries-138333/" target="_blank" rel="noopener noreferrer">Carsales</a></div><button type="button" class="topic-body" data-question="Comment évaluer l'état de santé d'une batterie électrique ?"><strong>Diagnostic <span class="arrow">→</span></strong><span>Comprendre le SoH et le vieillissement.</span></button></article>
+          <article class="topic"><div class="topic-photo"><img referrerpolicy="no-referrer" src="https://webp.br.cdn.pxr.nl/news/2025/03/21/06d1a398e03a30e3d4a2ecfd308deb3c7d371865.jpg?width=800" alt="Modules de batteries réutilisés" onerror="this.hidden=true;this.style.display='none'"><a class="photo-credit" href="https://www.bright.nl/nieuws/1265206/zo-worden-afgedankte-accu-s-van-elektrische-auto-s-nog-15-jaar-lang-gebruikt.html" target="_blank" rel="noopener noreferrer">Bright</a></div><button type="button" class="topic-body" data-question="Quelles sont les applications des batteries de seconde vie ?"><strong>Seconde vie <span class="arrow">→</span></strong><span>Explorer les usages stationnaires.</span></button></article>
+          <article class="topic"><div class="topic-photo"><img referrerpolicy="no-referrer" src="https://www.veolia.com/sites/g/files/dvc4206/files/styles/crop_freeform/public/image/2021/03/batterie-electrique-recyclage.jpg.webp?itok=j0tZhOHJ" alt="Tri de modules de batteries destinés au recyclage" onerror="this.hidden=true;this.style.display='none'"><a class="photo-credit" href="https://www.veolia.com/fr/actualites/recyclage-batteries-vehicules-electriques-solvay-renault-veolia" target="_blank" rel="noopener noreferrer">Veolia</a></div><button type="button" class="topic-body" data-question="Quels matériaux peut-on récupérer lors du recyclage des batteries ?"><strong>Recyclage <span class="arrow">→</span></strong><span>Découvrir la récupération des matériaux.</span></button></article>
+        </div>
+      </section>
+    </main>
+    <div class="composer"><form id="saisie"><textarea id="question" aria-label="Votre question" placeholder="Posez votre question sur les batteries…" rows="1" maxlength="4000" required></textarea><button id="envoyer" type="submit">Envoyer ↑</button></form><p class="hint">Entrée pour envoyer · Maj + Entrée pour un retour à la ligne · Vérifiez les informations importantes.</p></div>
+  </div>
+</div><script>
 const fil = document.getElementById('fil'), form = document.getElementById('saisie');
 const question = document.getElementById('question'), bouton = document.getElementById('envoyer');
 const historique = [];
+const welcome = document.getElementById('welcome'), nouveau = document.getElementById('nouveau');
+const dot = document.getElementById('dot');
+function accueil() { bulle('assistant', "Bonjour ! Je suis BatteryMind AI. Saisissez votre code d'accès, puis posez votre question ou choisissez un sujet ci-dessus."); }
+for (const el of document.querySelectorAll('[data-question]')) el.addEventListener('click', () => { if (bouton.disabled) return; question.value = el.dataset.question; question.focus(); });
+nouveau.addEventListener('click', () => { if (bouton.disabled) return; historique.length = 0; fil.replaceChildren(welcome); welcome.hidden = false; accueil(); fil.scrollTop = 0; question.value = ''; question.focus(); });
 
 function bulle(role, texte) {
   const d = document.createElement('div');
   d.className = 'msg ' + role; d.textContent = texte;
-  fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+  fil.appendChild(d); if (historique.length) fil.scrollTop = fil.scrollHeight;
   return d;
 }
 
 async function etat() {
   try {
-    const h = await (await fetch('/api/health')).json();
+    const r = await fetch('/api/health'); if (!r.ok) throw new Error('API');
+    const h = await r.json();
+    dot.className = 'dot ' + (h.modele_pret ? 'ready' : 'off');
     document.getElementById('etat').textContent =
       `version ${h.version} · ${h.modele} · ${h.modele_pret ? 'modèle prêt' : 'modèle absent'}` +
       (h.rag ? ` · RAG ${h.embedding_pret ? 'prêt' : 'sans embedding'}` : '');
-  } catch { document.getElementById('etat').textContent = 'API injoignable'; }
+  } catch { dot.className = 'dot off'; document.getElementById('etat').textContent = 'API injoignable'; }
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const texte = question.value.trim();
-  if (!texte) return;
+  if (!texte || bouton.disabled) return;
+  welcome.hidden = true; nouveau.disabled = true;
   question.value = ''; bouton.disabled = true;
   historique.push({ role: 'user', content: texte });
   bulle('user', texte);
-  const sortie = bulle('assistant', '…');
+  const sortie = bulle('assistant', 'BatteryMind AI réfléchit…'); sortie.classList.add('pending');
   const debut = performance.now();
   let reponse = '';
   try {
@@ -86,8 +120,9 @@ form.addEventListener('submit', async (e) => {
       const { done, value } = await lecteur.read();
       if (done) break;
       reponse += decodeur.decode(value, { stream: true });
-      sortie.textContent = reponse; fil.scrollTop = fil.scrollHeight;
+      sortie.classList.remove('pending'); sortie.textContent = reponse; fil.scrollTop = fil.scrollHeight;
     }
+    reponse += decodeur.decode(); sortie.classList.remove('pending'); sortie.textContent = reponse;
     historique.push({ role: 'assistant', content: reponse });
     const s = (performance.now() - debut) / 1000;
     const m = document.createElement('div');
@@ -107,15 +142,16 @@ form.addEventListener('submit', async (e) => {
       fil.appendChild(src); fil.scrollTop = fil.scrollHeight;
     }
   } catch (err) {
-    sortie.textContent = 'Échec : ' + err.message;
+    sortie.classList.remove('pending'); sortie.textContent = 'Échec : ' + err.message;
     historique.pop();
   }
-  bouton.disabled = false; question.focus();
+  bouton.disabled = false; nouveau.disabled = false; question.focus();
 });
 question.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
 });
-etat(); setInterval(etat, 15000);
+accueil(); etat(); setInterval(etat, 15000);
 </script>
 </body>
 </html>
+
